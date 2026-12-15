@@ -19,6 +19,10 @@ for (const [directory, configFile, devPort, previewPort] of [
 ]) {
   process.chdir(resolve(root, directory));
   const local = createRequire(join(process.cwd(), 'package.json'));
+  if (directory === 'docs') {
+    const fromVitePress = createRequire(local.resolve('vitepress/package.json'));
+    assert.equal(fromVitePress('vite/package.json').version, '6.4.6', 'Review the VitePress override');
+  }
   const entry = join(dirname(local.resolve('vite/package.json')), 'dist/node/index.js');
   const { resolveConfig } = await import(pathToFileURL(entry).href);
   const load = (options = {}) => resolveConfig({ configFile, ...options }, 'serve');

@@ -146,6 +146,7 @@
                   ./package.json
                   ./pnpm-lock.yaml
                   ./pnpm-workspace.yaml
+                  ./scripts/vite-loopback.ts
                   ./tsconfig.json
                   ./vitest.config.ts
                   ./LICENSE
