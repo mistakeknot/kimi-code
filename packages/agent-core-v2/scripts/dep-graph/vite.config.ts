@@ -1,3 +1,4 @@
+import { loopbackOnly } from '../../../../scripts/vite-loopback';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
@@ -12,12 +13,13 @@ export default defineConfig({
   root: resolve(here, 'web'),
   cacheDir: resolve(here, '.vite'),
   clearScreen: false,
+  preview: { host: '127.0.0.1', port: 4173, strictPort: true },
   server: {
     host: '127.0.0.1',
     port: 5187,
-    strictPort: false,
+    strictPort: true,
   },
-  plugins: [react(), depGraphPlugin()],
+  plugins: [loopbackOnly(5187, 4173), react(), depGraphPlugin()],
   build: {
     outDir: resolve(here, '.local', 'web-dist'),
     emptyOutDir: true,

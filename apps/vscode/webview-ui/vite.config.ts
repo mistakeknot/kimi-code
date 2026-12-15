@@ -1,3 +1,4 @@
+import { loopbackOnly } from '../../../scripts/vite-loopback';
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -8,7 +9,9 @@ const webviewRoot = import.meta.dirname;
 
 export default defineConfig({
   root: webviewRoot,
-  plugins: [react(), tailwindcss(), cssInjectedByJsPlugin()],
+  preview: { host: '127.0.0.1', port: 4173, strictPort: true },
+  server: { host: '127.0.0.1', port: 5173, strictPort: true },
+  plugins: [loopbackOnly(5173, 4173), react(), tailwindcss(), cssInjectedByJsPlugin()],
   publicDir: resolve(webviewRoot, "public"),
   resolve: {
     alias: {

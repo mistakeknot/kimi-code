@@ -1,3 +1,4 @@
+import { loopbackOnly } from '../../scripts/vite-loopback';
 import { defineConfig, type Plugin } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import Icons from 'unplugin-icons/vite';
@@ -6,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { fileURLToPath } from 'node:url';
 
+const previewPort = Number(process.env['WEB_PREVIEW_PORT']) || 4175;
 const webPort = Number(process.env.WEB_PORT) || 5175;
 // Dev-proxy backend presets: `default` is the kap-server started by the root
 // `pnpm dev:server` (port 58627); `multi` is a second kap-server instance
@@ -120,6 +122,7 @@ const apiProxyOptions = {
 
 export default defineConfig({
   plugins: [
+    loopbackOnly(webPort, previewPort),
     vue(),
     backendSwitcherPlugin(),
     Icons({
@@ -147,8 +150,9 @@ export default defineConfig({
     __KIMI_WEB_DESKTOP__: JSON.stringify(process.env.KIMI_WEB_DESKTOP === '1'),
   },
   server: {
+    host: '127.0.0.1',
     port: webPort,
-    strictPort: false,
+    strictPort: true,
     // Same-origin dev: the browser calls Vite, Vite forwards to the server.
     // No CORS anywhere. The real server serves REST + WS all under /api/v1.
     proxy: {
@@ -160,7 +164,9 @@ export default defineConfig({
   // can't be reproduced without running the built app against a server.
   // Preview intentionally stays on the static target: no runtime switcher.
   preview: {
-    port: Number(process.env.WEB_PREVIEW_PORT) || 4175,
+    host: '127.0.0.1',
+    strictPort: true,
+    port: previewPort,
     proxy: {
       '/api/v1': apiProxyOptions,
     },

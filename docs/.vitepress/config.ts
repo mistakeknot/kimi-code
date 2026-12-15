@@ -1,3 +1,4 @@
+import localVite from '../vite.config'
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import llmstxt from 'vitepress-plugin-llms'
@@ -195,10 +196,11 @@ const config = withMermaid(defineConfig({
   },
 
   vite: {
+    ...localVite,
     optimizeDeps: {
       include: mermaidOptimizeDeps.map((dep) => `mermaid > ${dep}`),
     },
-    plugins: [llmstxt()],
+    plugins: [...(localVite.plugins ?? []), llmstxt()],
   },
 }))
 
