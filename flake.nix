@@ -146,6 +146,7 @@
                   ./package.json
                   ./pnpm-lock.yaml
                   ./pnpm-workspace.yaml
+                  ./scripts/vite-loopback.ts
                   ./tsconfig.json
                   ./vitest.config.ts
                   ./LICENSE
@@ -160,7 +161,7 @@
               inherit (finalAttrs) pname version src pnpmWorkspaces;
               inherit pnpm;
               fetcherVersion = 3;
-              hash = "sha256-+pzJfoWJwVXIUU8oc56LVpfNjSY6MABID5g11Cm92xw=";
+              hash = "sha256-Bc+reB6JN3lpCaHL5jzI471fAQPwDqQyiRuv7j+umZ4=";
             };
 
             nativeBuildInputs = [

@@ -1,3 +1,4 @@
+import { loopbackOnly } from '../../../scripts/vite-loopback';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -13,6 +14,7 @@ const singlefile = process.env.VIS_SINGLEFILE === '1';
 
 export default defineConfig({
   plugins: [
+    loopbackOnly(webPort, 4173),
     react(),
     tailwindcss(),
     ...(singlefile
@@ -24,9 +26,11 @@ export default defineConfig({
         ]
       : []),
   ],
+  preview: { host: '127.0.0.1', port: 4173, strictPort: true },
   server: {
+    host: '127.0.0.1',
     port: webPort,
-    strictPort: false,
+    strictPort: true,
     proxy: {
       '/api': {
         target: `http://localhost:${apiPort}`,
